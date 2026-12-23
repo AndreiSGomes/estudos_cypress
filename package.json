@@ -1,15 +1,22 @@
 {
-  "name": "cypress-qa-playground",
+  "name": "estudos-cypress-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "cypress.config.js",
+  "private": true,
+  "description": "Projeto de estudos de automação de testes de API com Cypress e Serverest.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "cypress",
+    "api-testing",
+    "qa",
+    "automated-testing",
+    "serverest"
+  ],
+  "author": "Andrei Gomes",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "cypress": "^15.10.0"
   }
