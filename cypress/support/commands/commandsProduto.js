@@ -1,9 +1,12 @@
+import { obterHeaders } from "../helpers/authHelper";
+
+
 Cypress.Commands.add('criarProduto', (nome, preco, descricao, qtd, token, failOnStatusCode = true) => {
   return cy.request({
     method: 'POST',
     url: '/produtos',
     failOnStatusCode,
-    headers: token ? { Authorization: token } : {},
+    headers: obterHeaders(token),
     body: {
       nome,
       preco,
@@ -26,6 +29,6 @@ Cypress.Commands.add('deletarProduto', (token, id, failOnStatusCode = true) => {
     method: 'DELETE',
     url: `/produtos/${id}`,
     failOnStatusCode,
-    headers: token ? { Authorization: token } : {},
+    headers: obterHeaders(token),
   });
 });

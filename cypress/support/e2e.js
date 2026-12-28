@@ -1,4 +1,4 @@
 
-import './commandsUsuario'
-import './commandsLogin'
-import './commandsProduto'
+import './commands/commandsUsuario'
+import './commands/commandsLogin'
+import './commands/commandsProduto'

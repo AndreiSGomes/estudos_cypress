@@ -18,6 +18,6 @@
   "author": "Andrei Gomes",
   "license": "ISC",
   "devDependencies": {
-    "cypress": "^15.10.0"
+    "cypress": "^15.21.2"
   }
 }
