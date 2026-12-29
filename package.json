@@ -19,5 +19,14 @@
   "license": "ISC",
   "devDependencies": {
     "cypress": "^15.21.2"
-  }
+  },
+  "main": "cypress.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndreiSGomes/estudos_cypress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AndreiSGomes/estudos_cypress/issues"
+  },
+  "homepage": "https://github.com/AndreiSGomes/estudos_cypress#readme"
 }

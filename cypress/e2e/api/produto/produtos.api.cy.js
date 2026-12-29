@@ -119,7 +119,7 @@ describe('API - Cadastro de produtos', () => {
                                         .then((response) => {
                                             const idProduto = response.body._id
 
-                                            cy.deletarProduto(token, idProduto)
+                                            cy.deletarProduto(idProduto, token)
                                                     .then((response) => {
                                                         expect(response.status).to.eq(200)
                                                         expect(response.body.message).to.eq('Registro excluído com sucesso')
@@ -145,7 +145,7 @@ describe('API - Cadastro de produtos', () => {
                             .then((response) => {
                                 const token = response.body.authorization
             
-                                cy.deletarProduto(token, '00excluirProduto')
+                                cy.deletarProduto('00excluirProduto', token)
                                         .then((response) => {
                                             expect(response.status).to.eq(200)
                                             expect(response.body.message).to.eq('Nenhum registro excluído')
@@ -156,7 +156,7 @@ describe('API - Cadastro de produtos', () => {
     })
 
     it('Excluir produto sem token', () => {
-        cy.deletarProduto(null, 'fbgYPoUCvnmSj4xF', false)
+        cy.deletarProduto('fbgYPoUCvnmSj4xF', null, false)
                 .then((respostDeleteProduto) => {
                     expect(respostDeleteProduto.status).to.eq(401)
                     expect(respostDeleteProduto.body.message).to.eq('Token de acesso ausente, inválido, expirado ou usuário do token não existe mais')
@@ -180,7 +180,7 @@ describe('API - Cadastro de produtos', () => {
                                     .then((response) => {
                                         const idProduto = response.body._id
 
-                                        cy.deletarProduto(token, idProduto, false)
+                                        cy.deletarProduto(idProduto, token, false)
                                             .then((respostDeleteProduto) => {
                                                 expect(respostDeleteProduto.status).to.eq(403)
                                                 expect(respostDeleteProduto.body.message).to.eq('Rota exclusiva para administradores')
@@ -191,4 +191,103 @@ describe('API - Cadastro de produtos', () => {
             }) 
     })
     
+})
+
+
+//------------------------------------------------------
+//               ATUALIZAR PRODUTO
+//------------------------------------------------------
+
+it('Atualizar produto com sucesso', () => {
+
+       cy.criarUsuario(`user${Date.now()}@email.com`, 'true')
+            .then((response) => {
+                const userId = response.body._id
+
+                cy.buscarUsuario(userId)
+                    .then((response) => {
+                        const email = response.body.email
+                        const senha = response.body.password
+
+                        cy.realizarLogin(email, senha)
+                            .then((response) => {
+                                const token = response.body.authorization
+
+                                cy.criarProduto(`${Date.now()}_Produto Novo`, 210, 'Produto', 3, token)
+                                        .then((response) => {
+                                            const idProduto = response.body._id
+
+                                            cy.atualizarProduto(idProduto, `${Date.now()}_ProdutoAtualizado`, 1234, 'Prod Att', 5, token)
+                                                .then((response) => {
+                                                    expect(response.status).to.eq(200)
+                                                    expect(response.body.message).to.eq("Registro alterado com sucesso")
+                                            })
+                                        })   
+                            })
+                    })
+            })
+})
+
+
+it('Cria novo produto ao tentar atualizar produto não encontrado', () => {
+
+       cy.criarUsuario(`user${Date.now()}@email.com`, 'true')
+            .then((response) => {
+                const userId = response.body._id
+
+                cy.buscarUsuario(userId)
+                    .then((response) => {
+                        const email = response.body.email
+                        const senha = response.body.password
+
+                        cy.realizarLogin(email, senha)
+                            .then((response) => {
+                                const token = response.body.authorization
+
+
+                                cy.atualizarProduto('Att001Prod001TsT', `${Date.now()}_Prod Atualizado` , 7151, 'Produto Atualizado', 5, token)
+                                    .then((response) => {
+                                        expect(response.status).to.eq(201)
+                                        expect(response.body.message).to.eq("Cadastro realizado com sucesso")
+                                    })
+                            })
+                    })
+            })
+})
+
+
+it('Atualizar produto com nome já existente', () => {
+
+       cy.criarUsuario(`user${Date.now()}@email.com`, 'true')
+            .then((response) => {
+                const userId = response.body._id
+
+                cy.buscarUsuario(userId)
+                    .then((response) => {
+                        const email = response.body.email
+                        const senha = response.body.password
+
+                        cy.realizarLogin(email, senha)
+                            .then((response) => {
+                                const token = response.body.authorization
+
+
+                                cy.criarProduto(`${Date.now()}_Produto Novo`, 958, 'Produto', 2, token)
+                                    .then((response) => {
+                                        const idProduto = response.body._id
+
+                                         cy.buscarProduto(idProduto)
+                                            .then((response) => {
+                                                const nomeProduto = response.body.nome
+                                        
+                                                cy.atualizarProduto(idProduto, nomeProduto, 7151, 'Produto', 5, token)
+                                                    .then((response) => {
+                                                        expect(response.status).to.eq(400)
+                                                        expect(response.body.message).to.eq("Já existe produto com esse nome")
+                                                    })
+                                            })
+                                    })
+                            })
+                    })
+            })
 })

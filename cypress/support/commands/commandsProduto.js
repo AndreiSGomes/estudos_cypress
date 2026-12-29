@@ -1,34 +1,23 @@
-import { obterHeaders } from "../helpers/authHelper";
+import {
+  requestCriarProduto,
+  requestBuscarProduto,
+  requestDeletarProduto,
+  requestAtualizarProduto
+} from "../requests/produtoRequests"
 
 
 Cypress.Commands.add('criarProduto', (nome, preco, descricao, qtd, token, failOnStatusCode = true) => {
-  return cy.request({
-    method: 'POST',
-    url: '/produtos',
-    failOnStatusCode,
-    headers: obterHeaders(token),
-    body: {
-      nome,
-      preco,
-      descricao,
-      quantidade: qtd,
-    },
-  });
+  return requestCriarProduto(nome, preco, descricao, qtd, token, failOnStatusCode);
 });
 
 Cypress.Commands.add('buscarProduto', (id, failOnStatusCode = true) => {
-  return cy.request({
-    method: 'GET',
-    url: `/produtos/${id}`,
-    failOnStatusCode,
-  });
+  return requestBuscarProduto(id, failOnStatusCode)
 });
 
-Cypress.Commands.add('deletarProduto', (token, id, failOnStatusCode = true) => {
-  return cy.request({
-    method: 'DELETE',
-    url: `/produtos/${id}`,
-    failOnStatusCode,
-    headers: obterHeaders(token),
-  });
+Cypress.Commands.add('deletarProduto', (id, token, failOnStatusCode = true) => {
+  return requestDeletarProduto(id, token, failOnStatusCode)
 });
+
+Cypress.Commands.add('atualizarProduto', (id, nome, preco, descricao, qtd, token, failOnStatusCode = true) => {
+  return requestAtualizarProduto(id, nome, preco, descricao, qtd, token, failOnStatusCode)
+}); 
